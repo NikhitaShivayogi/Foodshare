@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodShare – Food Waste Reduction and Food Donation Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="#home" class="logo">🥗 FoodShare</a>
+    <button id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <a href="#home">Home</a><a href="#about">About Us</a><a href="#donate">Donate Food</a>
+      <a href="#available">Available Food</a><a href="#request">Request Food</a><a href="#contact">Contact Us</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="split">
+      <div>
+        <h1>Share Food, Spread Happiness</h1>
+        <p>Extra food from your restaurant, hotel or function can feed someone today. Our community collects it, packs it and serves people who are hungry. Orphanages and shelters can also book food here.</p>
+        <a href="#donate" class="btn">🍲 Donate Food</a>
+        <a href="#request" class="btn outline">Request Food</a>
+      </div>
+      <img src="images/meal-pots.jpg" alt="Three large pots of freshly cooked food">
+    </section>
+
+    <section id="about">
+      <h2>About Us</h2>
+      <div class="split">
+        <svg class="about-logo" viewBox="0 0 240 240" role="img" aria-label="FoodShare logo: two hands holding a bowl of food">
+          <circle cx="120" cy="120" r="116" fill="#e4f3e6"/>
+          <path d="M120 78C92 58 92 34 108 34q9 0 12 10q3-10 12-10c16 0 16 24-12 44z" fill="#1f7a45"/>
+          <path d="M76 108q44-30 88 0z" fill="#f2c14e"/>
+          <path d="M62 108h116q-6 52-58 52t-58-52z" fill="#1f7a45"/>
+          <path d="M38 132q8 46 76 50M202 132q-8 46-76 50" fill="none" stroke="#a86f4c" stroke-width="17" stroke-linecap="round"/>
+          <text x="120" y="212" text-anchor="middle" font-size="22" font-weight="700" fill="#1f7a45">FoodShare</text>
+        </svg>
+        <div>
+          <h3>♻️ Why reducing food waste matters</h3>
+          <p>Wasted food also wastes the water, fuel, money and work used to grow and cook it. Food thrown into landfill releases methane, a strong greenhouse gas. Cooking only what is needed is the first step.</p>
+          <h3>🤝 How donation helps people</h3>
+          <p>Safe surplus food from hostels, functions and canteens can give a nutritious meal to people who struggle to afford one. It also builds a habit of caring within the community.</p>
+          <p class="note">Donate only untouched, properly stored food. Never donate plate leftovers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>How Our Community Works</h2>
+      <div class="split">
+        <ol>
+          <li><b>You tell us.</b> Share details of extra food left over at restaurants, hotels, functions or events.</li>
+          <li><b>We collect.</b> Our volunteers pick it up from your venue.</li>
+          <li><b>We check and pack.</b> Good, untouched food is packed into simple parcels.</li>
+          <li><b>We share.</b> We serve hungry people on the roadside and deliver to orphanages and shelters.</li>
+        </ol>
+        <figure><img src="images/food-parcels.jpg" alt="Food packed into parcels"><figcaption>Food parcels packed for sharing</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="donate">
+      <h2>Donate Food</h2>
+      <form id="donateForm" class="panel grid" novalidate>
+        <label>Donor name<input name="donor"></label>
+        <label>Function or event<input name="event" placeholder="e.g. restaurant, hotel, function"></label>
+        <label>Food name<input name="food"></label>
+        <label>Food category
+          <select name="category"><option value="">Select category</option><option>Cooked meal</option><option>Rice dish</option><option>Curry</option><option>Snacks</option><option>Raw produce</option><option>Packed food</option></select>
+        </label>
+        <label>Quantity<input name="quantity" placeholder="e.g. 20 servings"></label>
+        <label>Food preparation date and time<input type="datetime-local" name="prepared"></label>
+        <label>Available until<input type="datetime-local" name="until"></label>
+        <label>Location<input name="location"></label>
+        <label>Contact number<input type="tel" name="phone" placeholder="10-digit mobile number"></label>
+        <label class="wide">Food photograph<input type="file" name="photo" accept="image/*"></label>
+        <img id="preview" class="wide" alt="Selected food photograph" hidden>
+        <button class="btn wide">Donate food</button>
+      </form>
+    </section>
+
+    <section id="available">
+      <h2>Available Food</h2>
+      <p class="center">Sample listings for demonstration.</p>
+      <div id="cards"></div>
+    </section>
+
+    <section id="request">
+      <h2>Request Food</h2>
+      <p class="center">For orphanages, old age homes, shelters and families in need.</p>
+      <div class="booking">
+        <aside>
+          <img src="images/meal-pots.jpg" alt="Food cooked in large pots">
+          <p>🏠 Orphanages and old age homes</p>
+          <p>🛏️ Shelters and families in need</p>
+          <p>🚚 Volunteer delivery or self-collection</p>
+        </aside>
+      <form id="requestForm" class="panel grid" novalidate>
+        <label>Organisation or your name<input name="org"></label>
+        <label>Who is it for?<select name="type"><option value="">Select</option><option>Orphanage (anath ashram)</option><option>Old age home</option><option>Shelter</option><option>Family or individual</option></select></label>
+        <label>Food needed<select name="item" id="item"><option value="">Select</option><option>Any available food</option></select></label>
+        <label>Number of people<input type="number" name="people" min="1"></label>
+        <label>Needed on<input type="datetime-local" name="date"></label>
+        <label>How will you get it?<select name="delivery"><option value="">Select</option><option>Community volunteers deliver</option><option>We will collect it</option></select></label>
+        <label>Contact number<input type="tel" name="phone"></label>
+        <label>Address<input name="address"></label>
+        <button class="btn wide">Book food</button>
+      </form>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <div class="split top">
+        <div>
+          <p>Questions, or want to volunteer? Write to us.</p>
+          <p class="tile"><span>📍</span>Kumbalgodu, Bengaluru 560074</p>
+          <p class="tile"><span>📧</span>hello@foodshare.example</p>
+          <p class="tile"><span>📞</span>+91 00000 00000</p>
+          <p class="tile"><span>🕘</span>Monday to Saturday, 9 AM – 6 PM</p>
+        </div>
+        <form id="contactForm" class="panel" novalidate>
+          <label>Your name<input name="name"></label>
+          <label>Email<input type="email" name="email"></label>
+          <label>Message<textarea name="message" rows="4"></textarea></label>
+          <button class="btn">Send message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><b>🥗 FoodShare</b><p>Share food, spread happiness.</p><p><a href="#donate">Donate Food</a> <a href="#request">Request Food</a> <a href="#contact">Contact Us</a></p><small>© 2026 FoodShare, MCA academic project</small></footer>
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
